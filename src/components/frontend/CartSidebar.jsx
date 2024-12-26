@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/Link";
+import Link from "next/link";
 import { FaTimes } from "react-icons/fa";
 
 export default function CartSidebar({ isOpen, toggleCart }) {
