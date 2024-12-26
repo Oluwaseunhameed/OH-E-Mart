@@ -1,0 +1,173 @@
+/* Import external CSS */
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+/* Tailwind CSS directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Root Variables */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --font-dosis: "Dosis", sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+  --spread: 60;
+}
+
+/* Dark Mode Variables */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Global Resets and Animations */
+*, *::before, *::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  transition: background-color 0.3s, border 0.3s;
+}
+
+html {
+  font-size: 16px; /* 1rem = 16px */
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  color: #6b6a6a;
+  background: var(--background);
+}
+
+/* Utility Fonts */
+.dosis {
+  font-family: var(--font-dosis);
+}
+
+.plus_jakarta_sans {
+  font-family: var(--font-jakarta);
+}
+
+/* Glow Card Styles */
+.glow-container {
+  --spread: var(--spread);
+}
+
+.glow-card {
+  --active: 0.15;
+  --start: 0;
+  position: relative;
+  border-radius: 12px;
+  z-index: 0;
+}
+
+.glow-card:is(:hover, :focus-visible) {
+  z-index: 2;
+}
+
+.glows {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  filter: blur(calc(var(--spread) * 1px));
+}
+
+.glows::before, .glows::after {
+  content: "";
+  background: conic-gradient(from 180deg at 50% 70%, #f626af 0deg, #8228ec 72deg, #f626af 144deg, #0025ba 216deg, #f626af 288deg, #fafafa 1turn);
+  position: absolute;
+  inset: -5px;
+  border: 4px solid transparent;
+  border-radius: 12px;
+  opacity: var(--active, 0);
+  transition: opacity 1s;
+}
+
+/* Button and Toolbar Styles */
+.toolbar-toggle {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #f9f9f9;
+  cursor: pointer;
+}
+
+.toolbar-toggle[aria-pressed="true"] {
+  background: #ddd;
+  font-weight: bold;
+}
+
+/* Loader Animations */
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fade Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-in-out;
+}
+
+.fade-in.loaded {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+/* Utility Classes */
+.object-contain {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    height: 100%;
+    width: 6rem;
+    transition: width 0.3s ease-in-out;
+  }
+
+  .sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+  }
+
+  .MainContentWrapper {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    position: relative;
+  }
+}

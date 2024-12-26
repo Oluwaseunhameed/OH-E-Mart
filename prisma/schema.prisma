@@ -1,0 +1,506 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Coupon {
+  id             String       @id @default(auto()) @map("_id") @db.ObjectId
+  title          String
+  couponCode     String       @unique
+  expiryDate     DateTime
+  discountAmount Float // Discount amount in percentage or fixed value
+  discountType   DiscountType // Percentage or fixed value
+  isPublished    Boolean      @default(true)
+  isUsed         Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  Order          Order[]
+}
+
+model Banner {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  urlName          String
+  url              String
+  imageDescription String
+  imageUrl         String
+  isPublished      Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model VendorProfile {
+  id                           String                         @id @default(auto()) @map("_id") @db.ObjectId
+  name                         String
+  slug                         String                         @unique
+  phone                        String
+  email                        String
+  subtitle                     String?
+  businessDescription          String?
+  physicalAddress              String?
+  profileCoverUrl              String?
+  logoImageUrl                 String?
+  contactPerson                String
+  contactPersonPhone           String
+  facebookUrl                  String?
+  linkedinUrl                  String?
+  twitterUrl                   String?
+  pinterestUrl                 String?
+  vendorAnalytics              VendorAnalytics[]
+  user                         User                           @relation(fields: [userId], references: [id])
+  userId                       String                         @unique @db.ObjectId
+  isActive                     Boolean                        @default(true)
+  products                     VendorProduct[]
+  vendorReviews                VendorReview[] // Add this line for Vendor Reviews
+  createdAt                    DateTime                       @default(now())
+  updatedAt                    DateTime                       @updatedAt
+  VendorAnalyticsVendorProfile VendorAnalyticsVendorProfile[]
+}
+
+model Category {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  slug        String  @unique
+  imageUrl    String?
+  description String?
+  isPublished Boolean @default(true)
+
+  products CategoryProduct[] // Relation table for Category-Product
+  markets  CategoryMarketToMarket[] // Relation table for Category-Market
+  blogs    Blog[]                   @relation("CategoryToBlog")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Market {
+  id            String  @id @default(auto()) @map("_id") @db.ObjectId
+  title         String
+  slug          String  @unique
+  description   String?
+  marketLogoUrl String?
+  isActive      Boolean @default(true)
+
+  categories CategoryMarketToMarket[] // Relation table for Category-Market
+
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  ProductMarket ProductMarket[]
+}
+
+model CategoryMarketToMarket {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  category   Category @relation(fields: [categoryId], references: [id])
+  categoryId String   @db.ObjectId
+  market     Market   @relation(fields: [marketId], references: [id])
+  marketId   String   @db.ObjectId
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([categoryId, marketId])
+}
+
+model Product {
+  id                   String   @id @default(auto()) @map("_id") @db.ObjectId
+  slug                 String   @unique
+  productTitle         String
+  productSku           String?
+  productBarcode       String?
+  imageUrls            String[] @default([])
+  productShortDesc     String
+  productPriceBfDisc   Float
+  productSalePriceDisc Float
+  productDescription   String?
+  colorSize            Json?
+  productTags          String[]
+  isPublished          Boolean  @default(true)
+
+  stockQuantity Int         @default(0)
+  stockStatus   StockStatus @default(AVAILABLE)
+
+  categories CategoryProduct[]
+  vendors    VendorProduct[]
+  users      UserProduct[]
+  markets    ProductMarket[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  reviews               Review[]                @relation("ProductToReview")
+  comments              Comment[] // Add this relation
+  orderItems            OrderItem[] // Add this relation
+  RecentlyViewedProduct RecentlyViewedProduct[]
+  Wishlist              Wishlist[]
+}
+
+model ProductMarket {
+  id        String  @id @default(auto()) @map("_id") @db.ObjectId
+  product   Product @relation(fields: [productId], references: [id])
+  productId String  @db.ObjectId
+  market    Market  @relation(fields: [marketId], references: [id])
+  marketId  String  @db.ObjectId
+
+  stockQuantity Int     @default(0) // Available stock in the specific market
+  isPublished   Boolean @default(true) // Visibility of the product in this market
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([productId, marketId]) // Prevent duplicate entries for the same product in the same market
+}
+
+model CategoryProduct {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  category   Category @relation(fields: [categoryId], references: [id])
+  categoryId String   @db.ObjectId
+  product    Product? @relation(fields: [productId], references: [id])
+  productId  String?  @db.ObjectId
+
+  @@unique([categoryId, productId])
+}
+
+model UserProduct {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  user         User     @relation(fields: [userId], references: [id])
+  userId       String   @db.ObjectId
+  product      Product  @relation(fields: [productId], references: [id])
+  productId    String   @db.ObjectId
+  purchaseDate DateTime @default(now())
+  isReviewed   Boolean  @default(false)
+  orderId      String?  @db.ObjectId
+  quantity     Int      @default(1)
+
+  @@unique([userId, productId])
+}
+
+model Blog {
+  id            String  @id @default(auto()) @map("_id") @db.ObjectId
+  title         String
+  slug          String  @unique
+  description   String?
+  imageUrl      String?
+  editorContent String?
+  isPublished   Boolean @default(true)
+
+  category   Category? @relation("CategoryToBlog", fields: [categoryId], references: [id])
+  categoryId String?   @db.ObjectId
+
+  author   User?   @relation("AuthorRelation", fields: [authorId], references: [id])
+  authorId String? @db.ObjectId
+
+  comments Comment[] // Relation to comments
+  likes    Like[] // Relation to likes/dislikes
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id       String  @id @default(auto()) @map("_id") @db.ObjectId
+  name     String?
+  email    String? @unique
+  password String
+  gender   String?
+
+  emailVerified     Boolean? @default(false)
+  verificationToken String?
+  role              UserRole @default(USER)
+
+  blogs Blog[] @relation("AuthorRelation")
+
+  shippingAddresses     ShippingAddress[] // Reference to multiple shipping addresses
+  vendorProfile         VendorProfile?
+  profileCoverUrl       UserProfile?
+  avatar                String?
+  products              UserProduct[]
+  reviews               Review[]                @relation("UserToReview")
+  vendorReviews         VendorReview[] // Add this line for Vendor Reviews
+  comments              Comment[]
+  likes                 Like[]
+  orders                Order[]                 @relation("UserOrders")
+  shippingAddress       ShippingAddress?        @relation("UserToShippingAddress")
+  shippingAddressId     String?                 @db.ObjectId
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  RecentlyViewedProduct RecentlyViewedProduct[]
+  Wishlist              Wishlist[]
+}
+
+model ShippingAddress {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  user            User     @relation("UserToShippingAddress", fields: [userId], references: [id])
+  userId          String   @unique @db.ObjectId // Add @unique here to enforce the one-to-one relation
+  name            String? // Name of the person receiving the package
+  email           String?
+  addressLine1    String // The main address line
+  addressLine2    String? // Optional additional address line
+  city            String // City of delivery
+  state           String // State of delivery
+  country         String
+  orders          Order[]  @relation("MultipleOrdersToShippingAddress")
+  Order           Order[]  @relation("OrderBillingAddress")
+  postalCode      String // Postal/Zip code
+  phone           String // Primary phone number
+  additionalPhone String? // Optional additional phone number
+  additionalInfo  String? // Optional extra info (e.g., building number)
+  isDefault       Boolean  @default(false) // Flag to indicate the default address
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  User            User     @relation(fields: [userId], references: [id])
+}
+
+model UserProfile {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  userId String @unique @db.ObjectId
+
+  dateOfBirth DateTime?
+  address     String?
+  isActive    Boolean   @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ShippingRate {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  city      String
+  state     String
+  rate      Float // Cost of shipping for this area
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Review {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  user       User     @relation("UserToReview", fields: [userId], references: [id])
+  userId     String   @db.ObjectId
+  product    Product  @relation("ProductToReview", fields: [productId], references: [id])
+  productId  String   @db.ObjectId
+  order      Order    @relation("OrderToReview", fields: [orderId], references: [id])
+  orderId    String   @db.ObjectId
+  rating     Int // Rating score
+  comment    String? // User feedback
+  isApproved Boolean  @default(false) // To approve or reject reviews before visibility
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Order {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  user   User   @relation("UserOrders", fields: [userId], references: [id])
+  userId String @db.ObjectId
+
+  subtotal       Float // Total before discounts and taxes
+  discountAmount Float? // Discount applied to the order
+  shippingFee    Float? // Shipping fee for the order
+  grandTotal     Float // Final amount to be paid, including all adjustments
+  orderNo        String
+  paymentUrl     String?
+
+  paymentStatus PaymentStatus @default(PENDING) // Enum for payment status
+  orderStatus   OrderStatus   @default(PENDING) // Enum for order processing status (e.g., pending, shipped, delivered)
+
+  shippingAddress   ShippingAddress? @relation("MultipleOrdersToShippingAddress", fields: [shippingAddressId], references: [id])
+  shippingAddressId String?          @db.ObjectId
+
+  billingAddress   ShippingAddress? @relation("OrderBillingAddress", fields: [billingAddressId], references: [id])
+  billingAddressId String?          @db.ObjectId
+
+  orderItems OrderItem[] // List of items in the order
+
+  payment   Payment? @relation("OrderToPayment") // Payment details
+  paymentId String?  @db.ObjectId
+
+  coupon   Coupon? @relation(fields: [couponId], references: [id]) // Applied coupon
+  couponId String? @db.ObjectId
+
+  reviews Review[] @relation("OrderToReview") // Customer reviews for this order's products
+
+  deliveryCharges Float?
+  paymentMethod   String
+  deliveryDate    DateTime? // Expected or actual delivery date
+  orderNotes      String? // Additional notes or instructions provided by the user
+
+  // Self-relations for splitting or managing order hierarchy
+  parentOrder   Order?  @relation("ParentToChildOrder", fields: [parentOrderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  parentOrderId String? @db.ObjectId
+  childOrders   Order[] @relation("ParentToChildOrder") // Split or sub-orders for complex fulfillment scenarios
+
+  // Timestamps
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  canceledAt DateTime? // Timestamp for canceled orders
+
+  // Indexes and constraints
+  @@index([userId, paymentStatus])
+  @@index([orderStatus, createdAt])
+}
+
+model OrderItem {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  order     Order    @relation(fields: [orderId], references: [id])
+  orderId   String   @db.ObjectId
+  product   Product  @relation(fields: [productId], references: [id])
+  productId String   @db.ObjectId
+  quantity  Int      @default(1)
+  price     Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Comment {
+  id         String    @id @default(auto()) @map("_id") @db.ObjectId
+  blog       Blog      @relation(fields: [blogId], references: [id])
+  blogId     String    @db.ObjectId
+  user       User      @relation(fields: [userId], references: [id])
+  userId     String    @db.ObjectId
+  content    String // The actual comment content
+  product    Product?  @relation(fields: [productId], references: [id])
+  productId  String?   @db.ObjectId
+  isApproved Boolean   @default(false) // For moderation purposes
+  parent     Comment?  @relation("CommentToReply", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  parentId   String?   @db.ObjectId
+  replies    Comment[] @relation("CommentToReply")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([blogId, userId])
+  @@index([parentId])
+}
+
+model Like {
+  id     String  @id @default(auto()) @map("_id") @db.ObjectId
+  user   User    @relation(fields: [userId], references: [id])
+  userId String  @db.ObjectId
+  blog   Blog    @relation(fields: [blogId], references: [id])
+  blogId String  @db.ObjectId
+  isLike Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, blogId]) // Prevent duplicate likes from the same user on a blog
+}
+
+model Payment {
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
+  order         Order         @relation("OrderToPayment", fields: [orderId], references: [id]) // Define fields and references here
+  orderId       String        @unique @db.ObjectId
+  paymentMethod String // E.g., 'Credit Card', 'PayPal', 'Stripe', etc.
+  totalAmount   Float
+  paymentStatus PaymentStatus @default(PENDING)
+  transactionId String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model RecentlyViewedProduct {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @db.ObjectId
+  product   Product  @relation(fields: [productId], references: [id])
+  productId String   @db.ObjectId
+  viewedAt  DateTime @default(now())
+
+  @@unique([userId, productId]) // Prevent duplicate entries per user-product
+}
+
+model Wishlist {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @db.ObjectId
+  product   Product  @relation(fields: [productId], references: [id])
+  productId String   @db.ObjectId
+  addedAt   DateTime @default(now())
+
+  @@unique([userId, productId]) // Prevent duplicate entries for the same product in a user's wishlist
+}
+
+model VendorAnalytics {
+  id                           String                         @id @default(auto()) @map("_id") @db.ObjectId
+  vendorProducts               VendorProduct[]                @relation("VendorToVendorAnalytics")
+  vendor                       VendorProfile                  @relation(fields: [vendorId], references: [id])
+  vendorId                     String                         @db.ObjectId
+  totalSales                   Float
+  totalOrders                  Int
+  totalRevenue                 Float                          @default(0)
+  productsSold                 Int
+  createdAt                    DateTime                       @default(now())
+  updatedAt                    DateTime                       @updatedAt
+  VendorAnalyticsVendorProfile VendorAnalyticsVendorProfile[]
+}
+
+model VendorReview {
+  id         String        @id @default(auto()) @map("_id") @db.ObjectId
+  user       User          @relation(fields: [userId], references: [id])
+  userId     String        @db.ObjectId
+  vendor     VendorProfile @relation(fields: [vendorId], references: [id])
+  vendorId   String        @db.ObjectId
+  rating     Int // Rating score
+  comment    String? // User feedback
+  isApproved Boolean       @default(false) // To moderate reviews
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@unique([userId, vendorId]) // Prevent a user from reviewing the same vendor multiple times
+}
+
+model VendorProduct {
+  id                String           @id @default(auto()) @map("_id") @db.ObjectId
+  vendorId          String           @db.ObjectId
+  vendorAnalytics   VendorAnalytics? @relation("VendorToVendorAnalytics", fields: [vendorAnalyticsId], references: [id])
+  vendorAnalyticsId String?          @db.ObjectId
+  productId         String           @db.ObjectId
+  vendor            VendorProfile    @relation(fields: [vendorId], references: [id])
+  product           Product          @relation(fields: [productId], references: [id])
+
+  @@unique([vendorId, productId])
+}
+
+model VendorAnalyticsVendorProfile {
+  id                String          @id @default(auto()) @map("_id") @db.ObjectId
+  vendorAnalytics   VendorAnalytics @relation(fields: [vendorAnalyticsId], references: [id])
+  vendorAnalyticsId String          @db.ObjectId
+  vendorProfile     VendorProfile   @relation(fields: [vendorProfileId], references: [id])
+  vendorProfileId   String          @db.ObjectId
+
+  @@unique([vendorAnalyticsId, vendorProfileId])
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELED
+  REFUNDED
+  PAID
+}
+
+enum UserRole {
+  ADMIN
+  USER
+  VENDOR
+  MODERATOR
+}
+
+enum StockStatus {
+  AVAILABLE
+  OUT_OF_STOCK
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+}
