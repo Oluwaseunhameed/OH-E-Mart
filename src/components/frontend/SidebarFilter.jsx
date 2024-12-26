@@ -41,7 +41,7 @@ const SidebarFilter = React.memo(({
   }, [applyFilters]);
 
   return (
-      <aside className="p-4 bg-white border dark:text-blue-50 border-gray-200 rounded-lg dark:bg-custom-gray-600 dark:border-blue-950">
+    <aside className="p-4 bg-white border dark:text-blue-50 border-gray-200 rounded-lg dark:bg-custom-gray-600 dark:border-blue-950">
       {categories.length > 0 && (
         <div className="pb-6 border-b dark:border-blue-900">
           <h2 className="mb-4 text-lg font-bold">Category</h2>
@@ -113,5 +113,8 @@ const SidebarFilter = React.memo(({
     </aside>
   );
 });
+
+// Add display name for better debugging
+SidebarFilter.displayName = "SidebarFilter";
 
 export default SidebarFilter;

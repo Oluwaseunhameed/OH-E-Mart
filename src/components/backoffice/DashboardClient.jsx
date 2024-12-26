@@ -28,20 +28,6 @@ export default function DashboardClient({ data = [] }) {
     if (!session) router.push("/login");
   }, [session, router]);
 
-  // Restrict access for non-admin users
-  if (session?.user?.role !== "ADMIN") return null;
-
-  // Handle delete confirmation
-  const handleDeleteClick = (row) => {
-    setSelectedRow(row);
-    setModalOpen(true);
-  };
-
-  const handleConfirmDelete = () => {
-    console.log("Deleting row:", selectedRow);
-    setModalOpen(false);
-  };
-
   // Compute order statistics
   const stats = useMemo(() => {
     const now = new Date();
@@ -93,7 +79,22 @@ export default function DashboardClient({ data = [] }) {
     );
   }, [data]);
 
-  // Row rendering logic
+  // Redirect or render content based on role
+  if (session?.user?.role !== "ADMIN") {
+    return null;
+  }
+
+  // Handle delete confirmation
+  const handleDeleteClick = (row) => {
+    setSelectedRow(row);
+    setModalOpen(true);
+  };
+
+  const handleConfirmDelete = () => {
+    console.log("Deleting row:", selectedRow);
+    setModalOpen(false);
+  };
+
   const renderRow = (row) => [
     row.id,
     row.user.name,

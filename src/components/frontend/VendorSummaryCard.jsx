@@ -35,7 +35,7 @@ const VendorActions = ({ name, sales }) => (
 const ProductImages = ({ items }) => (
   <div className="grid grid-cols-2 gap-2">
     {items.slice(0, 4).map((imageUrl, index) => (
-      <div key={index} className="relative w-full h-24">
+      <div key={`${imageUrl}-${index}`} className="relative w-full h-24">
         <Image
           src={imageUrl}
           alt={`Product image ${index + 1}`}
