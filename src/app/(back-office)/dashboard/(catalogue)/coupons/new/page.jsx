@@ -8,6 +8,7 @@ import { generateCouponCode, generateIsoFormattedDate } from "@/lib/utils";
 import Form from "@/components/Form";
 import { makePostRequest } from "@/lib/apiRequest";
 import Breadcrumbs from "@/components/backoffice/Breadcrumbs";
+import { useSession } from "next-auth/react";
 
 export default function NewCoupon() {
   const router = useRouter();
