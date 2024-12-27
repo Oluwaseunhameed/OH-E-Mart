@@ -6,36 +6,37 @@ import { getData } from "@/lib/getData";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
-export const revalidate = 60; // revalidate every 1 minute
+export const revalidate = 60; // Revalidate every 1 minute
 
 export default async function Page() {
   const session = await getServerSession(authOptions);
 
+  // Redirect if the user is not authenticated or lacks required roles
   if (!session || !["ADMIN", "MODERATOR"].includes(session.user?.role)) {
-    return redirect("/");
+    redirect("/"); // Safe for runtime redirection
   }
 
   try {
-    // Fetch categories and vendors concurrently
+    // Fetch categories
     const categoriesData = await getData("categories");
-
-    if (!categoriesData) {
-      throw new Error("Failed to fetch categories");
-    }
 
     return (
       <>
         <Heading title="Categories" />
         <Breadcrumbs px="px-6" />
-        <CategoriesClient categories={categoriesData.data} />
+        {categoriesData?.data?.length ? (
+          <CategoriesClient categories={categoriesData.data} />
+        ) : (
+          <p>No categories found.</p>
+        )}
       </>
     );
   } catch (error) {
-    console.error(error);
+    console.error("Error fetching categories:", error);
     return (
       <>
         <Heading title="Error" />
-        <p>Failed to load categories</p>
+        <p>Failed to load categories.</p>
       </>
     );
   }
