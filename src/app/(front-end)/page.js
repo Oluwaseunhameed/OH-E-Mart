@@ -66,68 +66,69 @@ const transformProducts = (products) =>
   });
 
 export default async function Home() {
-  try {
-    const [categoriesData, vendorsData, productsData, blogsData, bannersData, session] = await Promise.all([
-      getData("categories"),
-      getData("vendors"),
-      getData("products"),
-      getData("blogs"),
-      getData("banners"),
-      getServerSession(authOptions),
-    ]);
+  const [categoriesData, vendorsData, productsData, blogsData, bannersData, session] = await Promise.all([
+    getData("categories"),
+    getData("vendors"),
+    getData("products"),
+    getData("blogs"),
+    getData("banners"),
+    getServerSession(authOptions),
+  ]);
 
-    // Transform data after successful fetch
-    const categorySummary = transformCategories(categoriesData?.data || []);
-    const vendorSummary = transformVendors(vendorsData || []);
-    const productSummary = shuffleArray(transformProducts(productsData?.products || []));
-    const blogSummary = blogsData?.data?.slice(0, 4) || [];
-
-    return (
-      <div className="bg-white dark:bg-custom-gray-800">
-        {/* Main Slider */}
-        {bannersData && <MainSlider banners={bannersData} />}
-
-        {/* Category Slider */}
-        <CategorySlider categories={categorySummary} />
-
-        {/* Top Markets Section */}
-        <RecommendationFilter heading="Top Markets" description="View All" url="/markets" />
-        <MarketSummaryCard />
-
-        {/* Top Vendors Section */}
-        <RecommendationFilter heading="Top Vendors" description="View All" url="/vendors" />
-        <VendorSummaryCard vendors={vendorSummary} />
-
-        {/* Promotions Section */}
-        <PromoCard />
-
-        {/* Featured Products Section */}
-        <RecommendationFilter heading="Featured Products" description="View All" url="/products" />
-        <ProductCard products={productSummary} />
-
-        {/* Latest Blogs Section */}
-        <RecommendationFilter heading="Latest Blogs" description="View All" url="/blog" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-4">
-          {blogSummary.map((blog) => (
-            <BlogCard
-              key={blog.id}
-              id={blog.id}
-              slug={blog.slug}
-              imageUrl={blog.imageUrl}
-              title={blog.title}
-              author={blog.author} // Assuming 'author' has the name property
-              createdAt={blog.createdAt}
-              description={blog.description}
-            />
-          ))}
-        </div>
-
-        {/* Newsletter Banner */}
-        <NewsletterBanner />
-      </div>
-    );
-  } catch (error) {
-    console.error("Error fetching data:", error);
+  // Check for missing data
+  if (!categoriesData || !vendorsData || !productsData || !blogsData || !bannersData) {
+    console.error("Error: Some data failed to load");
     return <div>Failed to load data. Please try again later.</div>;
   }
+
+  // Transform data after successful fetch
+  const categorySummary = transformCategories(categoriesData?.data || []);
+  const vendorSummary = transformVendors(vendorsData || []);
+  const productSummary = shuffleArray(transformProducts(productsData?.products || []));
+  const blogSummary = blogsData?.data?.slice(0, 4) || [];
+
+  return (
+    <div className="bg-white dark:bg-custom-gray-800">
+      {/* Main Slider */}
+      {bannersData && <MainSlider banners={bannersData} />}
+
+      {/* Category Slider */}
+      <CategorySlider categories={categorySummary} />
+
+      {/* Top Markets Section */}
+      <RecommendationFilter heading="Top Markets" description="View All" url="/markets" />
+      <MarketSummaryCard />
+
+      {/* Top Vendors Section */}
+      <RecommendationFilter heading="Top Vendors" description="View All" url="/vendors" />
+      <VendorSummaryCard vendors={vendorSummary} />
+
+      {/* Promotions Section */}
+      <PromoCard />
+
+      {/* Featured Products Section */}
+      <RecommendationFilter heading="Featured Products" description="View All" url="/products" />
+      <ProductCard products={productSummary} />
+
+      {/* Latest Blogs Section */}
+      <RecommendationFilter heading="Latest Blogs" description="View All" url="/blog" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-4">
+        {blogSummary.map((blog) => (
+          <BlogCard
+            key={blog.id}
+            id={blog.id}
+            slug={blog.slug}
+            imageUrl={blog.imageUrl}
+            title={blog.title}
+            author={blog.author} // Assuming 'author' has the name property
+            createdAt={blog.createdAt}
+            description={blog.description}
+          />
+        ))}
+      </div>
+
+      {/* Newsletter Banner */}
+      <NewsletterBanner />
+    </div>
+  );
 }

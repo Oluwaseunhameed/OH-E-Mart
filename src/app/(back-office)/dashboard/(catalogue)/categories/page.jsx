@@ -6,7 +6,7 @@ import { getData } from "@/lib/getData";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
-export const revalidate = 60; // Revalidate every 1 minute
+export const dynamic = "force-dynamic";
 
 export default async function Page() {
   const session = await getServerSession(authOptions);
@@ -16,28 +16,18 @@ export default async function Page() {
     redirect("/"); // Safe for runtime redirection
   }
 
-  try {
-    // Fetch categories
-    const categoriesData = await getData("categories");
+  // Fetch categories
+  const categoriesData = await getData("categories");
 
-    return (
-      <>
-        <Heading title="Categories" />
-        <Breadcrumbs px="px-6" />
-        {categoriesData?.data?.length ? (
-          <CategoriesClient categories={categoriesData.data} />
-        ) : (
-          <p>No categories found.</p>
-        )}
-      </>
-    );
-  } catch (error) {
-    console.error("Error fetching categories:", error);
-    return (
-      <>
-        <Heading title="Error" />
-        <p>Failed to load categories.</p>
-      </>
-    );
-  }
+  return (
+    <>
+      <Heading title="Categories" />
+      <Breadcrumbs px="px-6" />
+      {categoriesData?.data?.length ? (
+        <CategoriesClient categories={categoriesData.data} />
+      ) : (
+        <p>No categories found or failed to load data.</p>
+      )}
+    </>
+  );
 }

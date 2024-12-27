@@ -1,22 +1,26 @@
 export async function getData(endpoint) {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL
-  const url = `${baseUrl}/api/${endpoint}`; // Ensure this URL is correct.
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  const url = `${baseUrl}/api/${endpoint}`;
+
   try {
     const response = await fetch(url, { method: "GET" });
 
+    // Check if the response is not OK
     if (!response.ok) {
-      throw new Error(`Failed to fetch ${endpoint}: ${response.statusText}`);
+      console.error(`Failed to fetch ${endpoint}: ${response.status} ${response.statusText}`);
+      return null; // Return null instead of throwing an error
     }
 
-    // Check for empty response
-    const text = await response.text();
-    if (!text) {
-      throw new Error(`No data retrieved from ${endpoint}`);
+    // Parse JSON data safely
+    const data = await response.json();
+    if (!data) {
+      console.error(`No data retrieved from ${endpoint}`);
+      return null;
     }
 
-    return JSON.parse(text);
+    return data;
   } catch (error) {
-    console.log(`Error fetching ${endpoint}:`, error.message);
-    throw error;
+    console.error(`Error fetching ${endpoint}:`, error.message);
+    return null; // Return null instead of propagating the error
   }
 }
