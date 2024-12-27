@@ -1,15 +1,11 @@
 "use client";
 import { useState } from "react";
-// import dynamic from "next/dynamic";
 import { useForm } from "react-hook-form";
 import { AiOutlineUser, AiOutlineMail } from "react-icons/ai";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import InputField from "@/components/InputField";
 import Link from "next/link";
-
-// // Dynamic import of InputField with loading fallback
-// const InputField = dynamic(() => import("@/components/InputField"), { ssr: false, loading: () => <p>Loading...</p> });
 
 export default function RegisterForm({ role = "USER" }) {
   const router = useRouter();
@@ -44,6 +40,8 @@ export default function RegisterForm({ role = "USER" }) {
         setEmailErr("");
         if (role === "USER") {
           router.push(`/`)
+        } else if (role === "ADMIN") {
+          router.push("/dashboard")
         } else {
           router.push("/verify-email");
         }

@@ -5,6 +5,7 @@ import CustomButton from "../CustomButton";
 import { setTotalAmount } from "@/redux/slices/checkoutSlice";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { formatPrice } from "@/lib/utils";
 
 const CartSummary = () => {
   const dispatch = useDispatch();
@@ -34,9 +35,9 @@ const CartSummary = () => {
           <FaLock className="text-lg" />
         </div>
         <p className="text-gray-700 dark:text-blue-50 text-sm md:text-base">
-          You have <span className="font-medium">{totalQuantity} items</span> in your cart. Sub-total is ${checkoutData?.subtotal}. Total is{" "}
+          You have <span className="font-medium">{totalQuantity} items</span> in your cart. Sub-total is {formatPrice(checkoutData?.subtotal)}. Total is{" "}
           <span className="font-bold text-gray-800 dark:text-blue-50">
-            ${checkoutData?.total?.toFixed(2) || "0.00"}
+            {formatPrice(checkoutData?.total?.toFixed(2)) || "0.00"}
           </span>.
         </p>
       </div>
