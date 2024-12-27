@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { updateCheckoutFormData, setCouponData, setTotalAmount } from "@/redux/slices/checkoutSlice"
+import { formatPrice } from "@/lib/utils";
 
 export default function Summary() {
   const dispatch = useDispatch();
@@ -177,12 +178,12 @@ export default function Summary() {
               value:
                 couponData?.discountType === "PERCENTAGE"
                   ? `${couponData.discountAmount}%`
-                  : `$${calculations.discount.toFixed(2)}`,
+                  : `${calculations.discount.toFixed(2)}`,
             },
           ].map(({ label, value }, idx) => (
             <div key={idx} className="flex items-center justify-between">
               <p>{label}</p>
-              <p>{typeof value === "number" ? `$${value.toFixed(2)}` : value}</p>
+              <p>{typeof value === "number" ? `${formatPrice(value.toFixed(2))}` : value}</p>
             </div>
           ))}
 
@@ -215,7 +216,7 @@ export default function Summary() {
 
           <div className="flex items-center justify-between font-bold text-xl py-4">
             <p>Total:</p>
-            <p>${calculations.total.toFixed(2)}</p>
+            <p>{formatPrice(calculations.total.toFixed(2))}</p>
           </div>
 
           <button disabled={checkoutLoading} type="submit" className="w-full bg-blue-500 text-white py-2 rounded">
