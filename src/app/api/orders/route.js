@@ -145,21 +145,21 @@ export async function POST(req) {
       });
     }
 
-    // Check for existing unpaid order
-    const existingOrder = await db.order.findFirst({
-      where: { userId, paymentStatus: "PENDING" },
-    });
+    // // Check for existing unpaid order
+    // const existingOrder = await db.order.findFirst({
+    //   where: { userId, paymentStatus: "PENDING" },
+    // });
 
-    if (existingOrder) {
-      return NextResponse.json(
-        {
-          message: "Unpaid order exists.",
-          order: existingOrder,
-          paymentUrl: existingOrder.paymentUrl, // Assuming this is stored
-        },
-        { status: 200 }
-      );
-    }
+    // if (existingOrder) {
+    //   return NextResponse.json(
+    //     {
+    //       message: "Unpaid order exists.",
+    //       order: existingOrder,
+    //       paymentUrl: existingOrder.paymentUrl, // Assuming this is stored
+    //     },
+    //     { status: 200 }
+    //   );
+    // }
 
     console.log("Paystack Secret Key:", process.env.PAYSTACK_SECRET_KEY);
     // Create Order

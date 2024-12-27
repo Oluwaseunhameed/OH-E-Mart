@@ -139,14 +139,14 @@ const CheckoutForm = () => {
         dispatch(resetCheckout());
       } else {
         toast.error(result.message);
-        if (result.details) {
-          Object.values(result.details).forEach((msg) => {
-            if (msg) toast.error(msg);
-          });
-        }
+        // if (result.details) {
+        //   Object.values(result.details).forEach((msg) => {
+        //     if (msg) toast.error(msg);
+        //   });
+        // }
       }
     } catch (error) {
-      console.error("Error creating order:", error);
+      console.error("Error creating order:", error.message || error);
       toast.error("Network error. Please try again.");
     } finally {
       setLoading(false);
