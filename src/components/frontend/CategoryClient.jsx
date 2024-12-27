@@ -26,8 +26,6 @@ export default function CategoryClient({ category = {} }) {
     setFilteredProducts(filteredProducts);
   }, []);
 
-  // console.log("SHOW CATEGORY HERE +++++++++++++++ ", category)
-
   // Filter and map products when category changes
   const transformedArray = useMemo(() => {
   return (category.products || [])
@@ -55,8 +53,6 @@ export default function CategoryClient({ category = {} }) {
       orderItems: item.product?.orderItems || []
     }));
 }, [category.products]);
-
-  // console.log("SHOW TRANSFORMED ARRAY >>>>>>>>>> ", transformedArray)
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
 

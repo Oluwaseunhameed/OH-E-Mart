@@ -49,7 +49,6 @@ export async function GET(request, { params }) {
         },
         Wishlist: true,
         comments: true, // Include product comments
-        likes: true, // Include product likes
       },
     });
 

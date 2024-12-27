@@ -43,6 +43,11 @@ export async function GET(req, {params}) {
           },
         },
         shippingAddress: true,
+        reviews: {
+          include: {
+            user: true,
+          }
+        },
         coupon: {
           select: {
             id: true,

@@ -2,7 +2,6 @@ import Comment from "./Comment";
 
 const CommentList = ({ comments = [], isCommentLoading, onReply }) => {
   const groupCommentsByParent = (comments) => {
-    // console.log("SHOW COMMENT ????????/ ", comments)
     const map = {};
     comments.forEach((comment) => {
       map[comment.id] = { ...comment, nestedComments: [] };

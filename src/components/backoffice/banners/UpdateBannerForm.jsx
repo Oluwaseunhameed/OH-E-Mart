@@ -87,16 +87,6 @@ export default function UpdateBannerForm({banner}) {
     }
   ];
 
-  // const onSubmit = async (data, reset) => {
-  //   data.imageUrl = imageUrls;
-
-  //   console.log("Form Data:", data);
-
-  //   await makePostRequest(setLoading,  `api/banners/${banners.id}`, data, "Banner", reset, "PUT");
-  //   setImageUrls("")
-  //   router.push("/dashboard/banners");
-  // };
-
   return (
     <>
       <div className="flex justify-center bg-gray-100 dark:bg-custom-gray-800 dark:text-white">

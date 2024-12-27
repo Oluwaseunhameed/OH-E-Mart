@@ -141,7 +141,7 @@ export async function POST(req) {
 
     // Check for existing unpaid order
     const existingOrder = await db.order.findFirst({
-      where: { userId, orderStatus: "PENDING" },
+      where: { userId, paymentStatus: "PENDING" },
     });
 
     if (existingOrder) {
@@ -207,7 +207,7 @@ export async function POST(req) {
     // Update the order with payment URL
     await db.order.update({
       where: { id: createdOrder.id },
-      data: { paymentUrl: paymentData.data.authorization_url, orderStatus: "PAID" }, // Ideally, orderStatus should be updated based on webhook response. Kindly implement the webhook
+      data: { paymentUrl: paymentData.data.authorization_url, orderStatus: "CONFIRMED" }, // Ideally, orderStatus should be updated based on webhook response. Kindly implement the webhook
     });
 
     // Return success response with Paystack payment link

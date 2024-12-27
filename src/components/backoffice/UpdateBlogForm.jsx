@@ -80,7 +80,6 @@ export default function UpdateBlogForm( {categories, blog = {}} ) {
   const onSubmit = async (data, reset) => {
     try {
       delete data.image
-      console.log("SHOW DATAA ::::::: ", data)
       // const updatedData = {
       data.imageUrl = formState.imageUrl,
       data.slug = generateSlug(data.title),
@@ -91,7 +90,6 @@ export default function UpdateBlogForm( {categories, blog = {}} ) {
         data.categoryId = [data?.categoryId];
       }
       data.categoryId = extractSelectedIds(formFields, "categoryId", data);
-      console.log("Form Data 2:", data);
       await makePostRequest(setLoading, `api/blogs/${blog.id}`, data, "Blog", reset, "PUT");
       router.push("/dashboard/blogs");
       toast.success("Blog Updated successfully!");

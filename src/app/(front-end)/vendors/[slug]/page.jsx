@@ -8,7 +8,6 @@ export default async function Page(context) {
   try {
     const { slug } = await context.params;
     vendor = await getData(`vendors/${slug}`)
-    // console.log("SHOW VENDOR HERE: ", vendor)
   } catch (error) {
     console.log(error)
   }

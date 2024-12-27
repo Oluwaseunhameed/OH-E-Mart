@@ -49,36 +49,48 @@ export default function OrderDetailsClient({ orderDetails = {} }) {
         <div className="p-6 border-t dark:border-blue-900">
           <h2 className="text-xl font-semibold mb-4 dark:text-blue-50">Order Items</h2>
           <div className="space-y-4">
-            {orderDetails.orderItems.map((item) => (
-              <div
-                key={item.id}
-                className="flex items-center justify-between p-4 border dark:border-blue-950 rounded-lg bg-blue-50 dark:bg-custom-gray-800"
-              >
-                <Link href={`/products/${item?.product?.slug}`} className="flex items-center space-x-4">
-                  <Image
-                    src={item?.product?.imageUrls[0]}
-                    alt={item?.product?.productTitle}
-                    width={100}
-                    height={100}
-                    unoptimized={true}
-                    className="rounded"
-                  />
-                  <div>
-                    <h3 className="text-lg font-semibold dark:text-blue-50">{item?.product?.productTitle}</h3>
-                    <p className="text-sm text-gray-600 dark:text-blue-100">Quantity: {item.quantity}</p>
-                    <button
-                      onClick={() => openModal(item)} // Open the modal when the button is clicked
-                      className="text-sm text-blue-600 hover:underline"
-                    >
-                      Rate & Review Product
-                    </button>
+            {orderDetails.orderItems.map((item) => {
+              const hasReview = orderDetails.reviews.some(
+                (review) =>
+                  review.productId === item.productId && review.orderId === item.orderId
+              );
+
+              return (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between p-4 border dark:border-blue-950 rounded-lg bg-blue-50 dark:bg-custom-gray-800"
+                >
+                  <div className="flex items-center space-x-4">
+                    <Image
+                      src={item?.product?.imageUrls[0]}
+                      alt={item?.product?.productTitle}
+                      width={100}
+                      height={100}
+                      unoptimized={true}
+                      className="rounded"
+                    />
+                    <div>
+                      <h3 className="text-lg font-semibold dark:text-blue-50">{item?.product?.productTitle}</h3>
+                      <p className="text-sm text-gray-600 dark:text-blue-100">Quantity: {item.quantity}</p>
+                      <button
+                        onClick={!hasReview ? () => openModal(item) : undefined} // Add handler only if not reviewed
+                        className={`text-sm py-2 rounded ${
+                          hasReview
+                            ? "text-blue-900 font-bold dark:text-blue-300 cursor-default"
+                            : "text-blue-500 hover:text-blue-700 hover:underline"
+                        }`}
+                        disabled={hasReview} // Disable button if already reviewed
+                      >
+                        {hasReview ? "Reviewed" : "Rate & Review Product"}
+                      </button>
+                    </div>
                   </div>
-                </Link>
-                <div>
-                  <p className="text-lg font-semibold dark:text-blue-100">{formatPrice(item.price)}</p>
+                  <div>
+                    <p className="text-lg font-semibold dark:text-blue-100">{formatPrice(item.price)}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

@@ -4,6 +4,7 @@ import SidebarFilter from "@/components/frontend/SidebarFilter";
 import TopBarFilter from "@/components/frontend/TopBarFilter";
 import ProductCard from "@/components/frontend/ProductCard";
 import Pagination from "@/components/frontend/Pagination";
+import { getAverageRating, getStarDisplay } from "@/lib/utils";
 
 const itemsPerPage = 20;
 
@@ -18,6 +19,8 @@ export default function ProductClient({ products = [] }) {
     return (products.products || [])
       .filter(item => item?.productTitle) // Filter out products with no name
       .map(item => {
+        const averageRating = getAverageRating(item?.reviews);
+        const starDisplay = getStarDisplay(averageRating);
         return {
           id: item.id, // Assuming productId is directly in item
           slug: item?.slug, // Safely access slug if product exists
@@ -28,6 +31,8 @@ export default function ProductClient({ products = [] }) {
           productShortDesc: item?.productShortDesc,
           originalPrice: item?.productPriceBfDisc,
           price: item?.productSalePriceDisc,
+          rating: starDisplay,
+          totalReviews: item?.reviews?.length || undefined,
           productDescription: item?.productDescription,
           colorSize: item?.colorSize,
           productTags: item?.productTags || [],

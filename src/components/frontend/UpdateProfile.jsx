@@ -43,7 +43,6 @@ export default function UpdateProfile({ customer }) {
         ...data,
         avatar
       }
-      console.log("SHOW DATA >>>>>> ", data)
       const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
       const response = await fetch(`${baseUrl}/api/customers/${session?.user?.id}`, {
         method: "PUT",

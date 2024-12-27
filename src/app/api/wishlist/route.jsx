@@ -42,7 +42,7 @@ export async function POST(req) {
   try {
     // Ensure the userId and productId are valid
     if (!userId || !productId) {
-      return NextResponse.json({ message: "User ID and Product ID are required" }, { status: 400 });
+      return NextResponse.json({ message: "Log in to start adding items to your Wishlist!" }, { status: 400 });
     }
 
     // Add to Wishlist

@@ -70,7 +70,7 @@ export default function MarketsClient({ markets: initialMarkets = [] }) {
       setLoading(true);
       try {
         const result = await deleteData(`markets/${selectedRow.id}`);
-        if (result?.message === "Market and associated data deleted successfully") {
+        if (result?.message === "Market and associated data deleted successfully.") {
           toast.success(result.message);
           setMarkets((prev) => prev.filter((market) => market.id !== selectedRow.id));
         }

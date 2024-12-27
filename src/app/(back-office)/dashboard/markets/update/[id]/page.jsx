@@ -19,7 +19,6 @@ export default async function UpdateMarket(context) {
   try {
     const { id } = await context.params;
     market = await getData(`markets/${id}`)
-    // console.log("SHOW MARKET Oo.. >>>>>> ", market)
 
   } catch (error) {
     console.log(error)

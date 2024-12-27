@@ -14,7 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { addToWishlist, removeFromWishlist } from "@/redux/slices/wishlistSlice";
 import { addToCart } from "@/redux/slices/cartSlice";
 import toast from "react-hot-toast";
-import { getAverageRating, getStarDisplay } from "@/lib/utils";
+import { formatPrice, getAverageRating, getStarDisplay } from "@/lib/utils";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
@@ -66,7 +66,6 @@ export default function ProductDetail({ product = {} }) {
       });
 
       const result = await response.json();
-
       if (response.ok) {
         // Dispatch the appropriate action based on whether the product is in the wishlist
         if (isProductInWishlist) {
@@ -81,7 +80,7 @@ export default function ProductDetail({ product = {} }) {
         }
         setIsFavorited(!isFavorited);  // Toggle the favorited state
       } else {
-        toast.error(result.error || "Something went wrong");
+        toast.error(result.message || "Something went wrong");
       }
     } catch (error) {
       console.error("Error adding / removing product", error.message || error);
@@ -146,8 +145,6 @@ export default function ProductDetail({ product = {} }) {
         colorSize: { color: selectedColor, size: selectedSize }
       }),
     };
-
-    console.log("SHOW CART ???????? ", cartItem)
 
     dispatch(addToCart(cartItem)); // Dispatch action to add item to the cart
     toast.success("Product added to cart!");
@@ -241,7 +238,7 @@ export default function ProductDetail({ product = {} }) {
               >
                 <AiOutlineShoppingCart /> Add To Cart
               </button>
-              <span className="text-xl font-semibold">N{product?.productSalePriceDisc}</span>
+              <span className="text-xl font-semibold">{formatPrice(product?.productSalePriceDisc)}</span>
             </div>
 
             <div className="grid grid-cols-2 gap-4 mt-8 border-t dark:border-blue-900 pt-8">

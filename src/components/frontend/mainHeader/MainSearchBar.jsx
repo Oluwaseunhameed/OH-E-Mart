@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { FaSearch } from "react-icons/fa";
 import debounce from "lodash.debounce";
 import Image from "next/image";
+import Link from "next/link"; // Import Link from Next.js
 
 export default function MainSearchBar({ categoriesData = [] }) {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
@@ -168,17 +169,21 @@ export default function MainSearchBar({ categoriesData = [] }) {
                   key={product.id}
                   className="flex items-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-custom-gray-700 cursor-pointer"
                 >
-                  <Image
-                    src={product.imageUrls[0]} // Ensure this is a valid URL
-                    alt={product.productTitle} // Accessible alt text
-                    width={40} // Corresponds to w-10 in Tailwind (10 * 4 = 40px)
-                    height={40} // Corresponds to h-10 in Tailwind
-                    unoptimized={true}
-                    className="rounded mr-4" // Additional styling
-                  />
-                  <span className="text-gray-800 dark:text-blue-100">
-                    {product.productTitle}
-                  </span>
+                  <Link href={`/products/${product.slug}`} className="flex items-center"> {/* Link to product page */}
+                    {/* <a className="flex items-center"> */}
+                      <Image
+                        src={product.imageUrls[0]} // Ensure this is a valid URL
+                        alt={product.productTitle} // Accessible alt text
+                        width={40} // Corresponds to w-10 in Tailwind (10 * 4 = 40px)
+                        height={40} // Corresponds to h-10 in Tailwind
+                        unoptimized={true}
+                        className="rounded mr-4" // Additional styling
+                      />
+                      <span className="text-gray-800 dark:text-blue-100">
+                        {product.productTitle}
+                      </span>
+                    {/* </a> */}
+                  </Link>
                 </li>
               ))}
             </ul>

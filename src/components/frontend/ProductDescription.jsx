@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPrice } from "@/lib/utils";
 import { useState } from "react";
 import ReviewCard from "./ReviewCard";
 import TitleBar from "./TitleBar";
@@ -55,10 +56,10 @@ export default function ProductDescription({ product = {} }) {
                 <strong>Description:</strong> {productDescription || productShortDesc}
               </p>
               <p>
-                <strong>Price (Before Discount):</strong> N{productPriceBfDisc}
+                <strong>Price (Before Discount):</strong> {formatPrice(productPriceBfDisc)}
               </p>
               <p>
-                <strong>Sale Price:</strong> N{productSalePriceDisc}
+                <strong>Sale Price:</strong> {formatPrice(productSalePriceDisc)}
               </p>
               <p>
                 <strong>Colors Available:</strong> {colorSize?.colors?.join(", ")}

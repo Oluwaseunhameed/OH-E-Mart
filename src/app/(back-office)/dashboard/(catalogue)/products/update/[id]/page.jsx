@@ -27,13 +27,13 @@ export default async function UpdateProduct(context) {
     value: category.title,
   }));
 
-  const vendorOptions = VendorData?.data.map((vendor) => ({
+  const vendorOptions = VendorData?.map((vendor) => ({
     id: vendor.id,
     label: vendor.name,
     value: vendor.name,
   }));
 
-  const marketOptions = MarketData?.map((market) => ({
+  const marketOptions = MarketData?.data.map((market) => ({
     id: market.id,
     label: market.title,
     value: market.title,

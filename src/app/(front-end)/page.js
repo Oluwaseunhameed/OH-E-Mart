@@ -108,7 +108,7 @@ export default async function Home() {
 
       {/* Featured Products Section */}
       <RecommendationFilter heading="Featured Products" description="View All" url="/products" />
-      <ProductCard products={productSummary} />
+      <ProductCard products={productSummary.slice(0, 20)} />
 
       {/* Latest Blogs Section */}
       <RecommendationFilter heading="Latest Blogs" description="View All" url="/blog" />

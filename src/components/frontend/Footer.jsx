@@ -29,7 +29,6 @@ export default function Footer() {
       <div
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-4 py-20"
         data-aos="zoom-in"
-        data-aos-duration="1000"
       >
         {infoCards.map((card, index) => (
           <InfoCard
@@ -45,7 +44,6 @@ export default function Footer() {
       <div
         className="bg-gray-700 dark:bg-blue-900 text-white py-3 text-center text-md"
         data-aos="zoom-in"
-        data-aos-duration="2000"
       >
         <span>Win a contest! Get this limited-edition </span>
         <Link href="/" className="underline text-blue-400 hover:text-white">
@@ -57,7 +55,6 @@ export default function Footer() {
       <div
         className="px-4 py-12 grid grid-cols-1 md:grid-cols-5 gap-6 text-gray-600 dark:text-blue-100 dark:bg-custom-gray-600"
         data-aos="zoom-in"
-        data-aos-duration="2000"
       >
         {/* Logo & Contact */}
         <div className="md:col-span-2">

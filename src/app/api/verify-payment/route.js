@@ -6,8 +6,6 @@ export async function POST(req) {
     const body = await req.json();
     const { reference } = body;
 
-    // console.log("SHOW DATA FROM PAYMENT BUTTON +++++++++++ ", data)
-
     if (!reference) {
       return NextResponse.json(
         { success: false, error: "No reference provided" },

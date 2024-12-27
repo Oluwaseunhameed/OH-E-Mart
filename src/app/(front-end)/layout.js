@@ -4,6 +4,7 @@ import MainHeader from "@/components/frontend/mainHeader/MainHeader";
 import TopNav from "@/components/frontend/TopNav";
 import { ScreenSizeProvider } from "@/context/ScreenSizeContext";
 import Footer from "@/components/frontend/Footer";
+import ScrollToTopButton from "@/components/frontend/ScrollToTopButton";
 
 export const metadata = {
   title: "OH E-MART",
@@ -32,6 +33,7 @@ export default function RootLayout({ children }) {
             <MainHeader/>
             {children}
             <Footer />
+            <ScrollToTopButton />
           </ScreenSizeProvider>
       </div>
   );

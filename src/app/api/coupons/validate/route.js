@@ -6,8 +6,6 @@ export async function POST(request) {
   try {
     const body = await request.json();
     const { couponCode } = body;
-    console.log("Where are you ++++++++ ", couponCode)
-
     if (!couponCode) {
         return NextResponse.json(
             { message: "Coupon code is required." },

@@ -17,13 +17,14 @@ export default function HeaderClient({ session }) {
   const notificationRef = useRef(null);
   const profileRef = useRef(null);
 
-  // useEffect(() => {
-  //   if (!session || !["ADMIN", "MODERATOR"].includes(session.user?.role)) {
-  //     return router.back();
-  //   }
-  // }, [session, router]);
+  const initials = session?.user?.name
+  ? session.user.name
+      .split(" ")
+      .map((part) => part[0].toUpperCase())
+      .join("")
+  : "?";
 
-  const initials = session?.user?.name.split(" ").map((part) => part[0].toUpperCase()).join("");
+  // const initials = session?.user?.name.split(" ").map((part) => part[0].toUpperCase()).join("");
 
   // Close dropdown if click is outside of them
   useEffect(() => {
@@ -166,10 +167,12 @@ export default function HeaderClient({ session }) {
 
           {isProfileOpen && (
             <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-custom-gray-700 text-gray-700 dark:text-slate-50 shadow-lg rounded-lg py-2">
-              {session || ["ADMIN", "MODERATOR", "VENDOR"].includes(session.user?.role) && <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-custom-gray-800 hover:text-gray-700 dark:hover:text-slate-50">
-                <i className="fas fa-layer-group"></i>
-                <span>Dashboard</span>
-              </Link>}
+              {session && ["ADMIN", "MODERATOR", "VENDOR"].includes(session.user?.role) && (
+                <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-custom-gray-800 hover:text-gray-700 dark:hover:text-slate-50">
+                  <i className="fas fa-layer-group"></i>
+                  <span>Dashboard</span>
+                </Link>
+              )}
               {/* <Link href="#" className="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-custom-gray-800 hover:text-gray-700 dark:hover:text-slate-50">
                 <i className="fas fa-pencil"></i>
                 <span>Edit Profile</span>

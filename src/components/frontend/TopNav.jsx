@@ -97,7 +97,7 @@ export default function TopNav() {
         <div className="hidden md:flex items-center space-x-4">
           {NAV_LINKS.filter(
             (link) =>
-              !(link.label === "Become A Vendor" && status !== "unauthenticated")
+              !(link.label === "Become A Vendor" && session?.user !== "ADMIN")
           ).map((link, index) => (
             <div key={index} className="flex items-center space-x-2">
               <Link href={link.href} className="hover:underline">

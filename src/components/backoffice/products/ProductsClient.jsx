@@ -161,7 +161,7 @@ export default function ProductsClient({ products: initialProducts = [] }) {
             row.isPublished ? "Yes" : "No",
             <div key={`${row.id}-actions`} className="flex space-x-3">
               <button key={`${row.id}-edit`} className="text-blue-600">
-                <Link href={`/products/update/${row.id}`}>
+                <Link href={`/dashboard/products/update/${row.id}`}>
                   <FaEdit className="text-lg" />
                 </Link>
               </button>
