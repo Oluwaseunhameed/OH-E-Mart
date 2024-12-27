@@ -130,19 +130,23 @@ const CheckoutForm = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(FinalData),
       });
-
+      
       const result = await response.json();
-      if (result.message === "Order created successfully. Please wait while we proceed to payment.") {
-        toast.success(result.message || "Order created successfully. Please wait while we proceed to payment.");
-        router.push(`${result?.paymentUrl}`)
-        dispatch(resetCart())
-        dispatch(resetCheckout())
-        // NOTE! No webhook used. Kindly implement webhook in your project to update customer's order from PENDING state to PAID if successful.
+      if (result.status === "success") {
+        toast.success(result.message);
+        router.push(result.paymentUrl);
+        dispatch(resetCart());
+        dispatch(resetCheckout());
       } else {
-        toast.error(result.error || "Order submission failed.");
+        toast.error(result.message);
+        if (result.details) {
+          Object.values(result.details).forEach((msg) => {
+            if (msg) toast.error(msg);
+          });
+        }
       }
     } catch (error) {
-      console.error("Error creating order:", error.message || error);
+      console.error("Error creating order:", error);
       toast.error("Network error. Please try again.");
     } finally {
       setLoading(false);

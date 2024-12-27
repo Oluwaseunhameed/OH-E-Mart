@@ -82,16 +82,27 @@ export async function POST(req) {
     // Input Validation
     if (
       !userId ||
-      !shippingAddress || // Check shippingAddress
-      !Object.keys(shippingAddress).length || // Ensure shippingAddress has properties
-      !Array.isArray(orderItems) || // Check orderItems is an array
-      orderItems.length === 0 || // Ensure orderItems is not empty
-      !subtotal ||
-      !grandTotal ||
-      !paymentMethod
+      !shippingAddress || !Object.keys(shippingAddress).length ||
+      !Array.isArray(orderItems) || orderItems.length === 0 ||
+      !subtotal || !grandTotal || !paymentMethod
     ) {
       return NextResponse.json(
-        { error: "Missing required fields" },
+        {
+          status: "error",
+          message: "Validation error",
+          details: {
+            userId: !userId ? "User ID is required" : undefined,
+            shippingAddress: !shippingAddress || !Object.keys(shippingAddress).length
+              ? "Valid shipping address is required"
+              : undefined,
+            orderItems: !Array.isArray(orderItems) || orderItems.length === 0
+              ? "Order items must be a non-empty array"
+              : undefined,
+            subtotal: !subtotal ? "Subtotal is required" : undefined,
+            grandTotal: !grandTotal ? "Grand total is required" : undefined,
+            paymentMethod: !paymentMethod ? "Payment method is required" : undefined,
+          },
+        },
         { status: 400 }
       );
     }
@@ -99,29 +110,24 @@ export async function POST(req) {
     // Check if user exists
     const user = await db.user.findUnique({ where: { id: userId } });
     if (!user) {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
+      return NextResponse.json(
+        { status: "error", message: "User not found" },
+        { status: 404 }
+      );
     }
 
-    // Process Coupon (if applicable)
     let coupon = null;
     if (couponData && Object.keys(couponData).length > 0) {
-      coupon = await db.coupon.findUnique({
-        where: { id: couponData.id },
-      });
+      coupon = await db.coupon.findUnique({ where: { id: couponData.id } });
       if (!coupon || coupon.expiryDate < new Date()) {
         return NextResponse.json(
-          { error: "Invalid or expired coupon" },
+          { status: "error", message: "Invalid or expired coupon" },
           { status: 400 }
         );
       }
-
-      // Mark coupon as used
       coupon = await db.coupon.update({
         where: { id: coupon.id },
-        data: {
-          expiryDate: new Date(), // Set expiry date to now
-          isUsed: true,
-        },
+        data: { expiryDate: new Date(), isUsed: true },
       });
     }
 
@@ -147,13 +153,14 @@ export async function POST(req) {
     if (existingOrder) {
       return NextResponse.json(
         {
-          message: "Unpaid order exists. Proceed to payment.",
+          message: "Unpaid order exists.",
           order: existingOrder,
           paymentUrl: existingOrder.paymentUrl, // Assuming this is stored
         },
         { status: 200 }
       );
     }
+
     console.log("Paystack Secret Key:", process.env.PAYSTACK_SECRET_KEY);
     // Create Order
     const createdOrder = await db.order.create({
@@ -207,12 +214,13 @@ export async function POST(req) {
     // Update the order with payment URL
     await db.order.update({
       where: { id: createdOrder.id },
-      data: { paymentUrl: paymentData.data.authorization_url, orderStatus: "CONFIRMED" }, // Ideally, orderStatus should be updated based on webhook response. Kindly implement the webhook
+      data: { paymentUrl: paymentData.data.authorization_url, orderStatus: "CONFIRMED", paymentStatus: "COMPLETED" }, // Ideally, orderStatus should be updated based on webhook response. Kindly implement the webhook
     });
 
     // Return success response with Paystack payment link
     return NextResponse.json(
       {
+        status: "success",
         message: "Order created successfully. Please wait while we proceed to payment.",
         order: createdOrder,
         paymentUrl: paymentData.data.authorization_url,
@@ -220,9 +228,13 @@ export async function POST(req) {
       { status: 201 }
     );
   } catch (error) {
-    console.error("Error creating order:", error.message);
+    console.error("Error creating order:", error.message || error);
     return NextResponse.json(
-      { error: "Internal Server Error" },
+      {
+        status: "error",
+        message: "Internal Server Error",
+        details: error.message || "An unexpected error occurred",
+      },
       { status: 500 }
     );
   }
