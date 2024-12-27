@@ -1,17 +1,9 @@
 import Heading from "@/components/backoffice/Heading";
 import Breadcrumbs from "@/components/backoffice/Breadcrumbs";
 import FilteredCard from "@/components/frontend/FilteredCard";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/authOptions";
-import { redirect } from "next/navigation";
 import { getData } from "@/lib/getData";
 
 export default async function page() {
-  const session = await getServerSession(authOptions);
-
-  if (!session) {
-    redirect("/login");
-  }
 
   // Fetch vendor data
   let vendors = [];
