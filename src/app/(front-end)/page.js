@@ -34,6 +34,7 @@ const transformVendors = (vendors) =>
       sales: vendor.products.reduce((total, product) => total + (product.product.orderItems?.length || 0), 0),
       rating: Math.floor(Math.random() * 5) + 1, // Placeholder rating logic
       logo: vendor.logoImageUrl,
+      slug:vendor.slug,
       items: productImages,
     };
   });

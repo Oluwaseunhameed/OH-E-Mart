@@ -80,7 +80,6 @@ export async function POST(req) {
     } = body;
 
     // Input Validation
-    console.log("SHOW BODY >>>>>>>>>>> ", body)
     if (
       !userId ||
       !shippingAddress || !Object.keys(shippingAddress).length ||
@@ -162,7 +161,7 @@ export async function POST(req) {
     //   );
     // }
 
-    console.log("Paystack Secret Key:", process.env.PAYSTACK_SECRET_KEY);
+    // console.log("Paystack Secret Key:", process.env.PAYSTACK_SECRET_KEY);
     // Create Order
     const createdOrder = await db.order.create({
       data: {
@@ -232,7 +231,6 @@ export async function POST(req) {
       { status: 201 }
     );
   } catch (error) {
-    console.log("Error creating order:", error.response?.data || error.message || error);
     console.error("Error creating order:", error.response?.data || error.message || error);
     return NextResponse.json(
       {

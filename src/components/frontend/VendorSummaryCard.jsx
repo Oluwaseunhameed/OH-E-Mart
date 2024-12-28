@@ -10,7 +10,7 @@ const VendorHeader = ({ logo, name, products }) => (
         width={48}
         height={48}
         unoptimized={true}
-        className="rounded-full border-3 dark:border-none object-cover"
+        className="rounded-full object-contain border dark:border-none"
       />
     </div>
     <div>
@@ -20,10 +20,10 @@ const VendorHeader = ({ logo, name, products }) => (
   </div>
 );
 
-const VendorActions = ({ name, sales }) => (
+const VendorActions = ({ name, sales, slug }) => (
   <div className="flex items-center justify-between text-gray-500 dark:text-blue-200 mb-4">
     <Link
-      href={`/vendors/${name}`}
+      href={`/vendors/${slug}`}
       className="text-md hover:text-blue-600 hover:underline text-black dark:text-blue-300 dark:hover:text-white"
     >
       Visit page
@@ -61,10 +61,10 @@ export default function VendorSummaryCard({ vendors }) {
           <VendorHeader logo={vendor.logo} name={vendor.name} products={vendor.products} />
 
           {/* Rating and Sales */}
-          <VendorActions name={vendor.name} sales={vendor.sales} />
+          <VendorActions name={vendor.name} sales={vendor.sales} slug={vendor.slug}/>
 
           {/* Product Images */}
-          <Link href={`/vendors/${vendor.name}`}>
+          <Link href={`/vendors/${vendor.slug}`}>
             <ProductImages items={vendor.items || []} />
           </Link>
         </div>

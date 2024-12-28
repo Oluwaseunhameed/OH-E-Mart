@@ -2,7 +2,7 @@ import Breadcrumbs from '@/components/backoffice/Breadcrumbs';
 import { authOptions } from '@/lib/authOptions';
 import { getServerSession } from 'next-auth';
 import { getData } from '@/lib/getData';
-import OrderClient from '@/components/frontend/OrderClient';
+import OrderClient from '@/components/frontend/order/OrderClient';
 
 export default async function page() {
   const session = await getServerSession(authOptions);
