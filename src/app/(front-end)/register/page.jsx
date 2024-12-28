@@ -2,6 +2,9 @@ import Heading from "@/components/backoffice/Heading"
 import Breadcrumbs from "@/components/backoffice/Breadcrumbs"
 import RegisterForm from "@/components/frontend/RegisterForm";
 import Image from "next/image";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/authOptions";
+import { redirect } from "next/navigation";
 
 export default async function page() {
   const session = await getServerSession(authOptions);

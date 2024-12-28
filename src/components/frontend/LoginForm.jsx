@@ -108,11 +108,11 @@ export default function LoginForm({ role = "USER" }) {
       </button>
 
       {/* Register Link */}
-      <p className="text-md dark:text-blue-300 mt-4">
+      <div className="text-md dark:text-blue-300 mt-4">
         <p className="font-bold underline">Kindly login with demo details</p>
         <p><span className="font-semibold">Email: </span>demo@ohemart.com</p>
         <p><span className="font-semibold">Password: </span>demo</p>
-      </p>
+      </div>
     </form>
   );
 }
