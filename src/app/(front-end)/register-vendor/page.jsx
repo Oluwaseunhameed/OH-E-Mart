@@ -31,7 +31,7 @@ export default function Page() {
       </div>
 
       {/* Main Content */}
-      <div className="flex flex-col md:flex-row px-4 py-12 gap-4 dark:bg-custom-gray-800">
+      <div className="flex flex-col md:flex-row px-4 py-12 gap-4 bg-white dark:bg-custom-gray-800">
         {/* Left Column */}
         <div className="hidden md:block w-full p-4" data-aos="flip-up" data-aos-duration="1000">
           <h3 className="text-center font-bold text-4xl bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-transparent bg-clip-text">

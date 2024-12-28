@@ -41,7 +41,7 @@ export default function Page() {
   ];
 
   return (
-    <div className="dark:bg-custom-gray-800">
+    <div className="bg-white dark:bg-custom-gray-800">
       <div className="dosis flex items-center justify-between py-4 bg-blue-200 dark:bg-blue-900">
         <Heading title="Faq" className="px-4 md:text-sm" textColor="text-gray-800" />
         <Breadcrumbs px="px-4" className="mt-0" textColor="text-blue-800 dark:text-blue-300"/>

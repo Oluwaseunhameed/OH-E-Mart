@@ -8,7 +8,7 @@ export default function page() {
         <Heading title="Terms & Condition" className="px-4 md:text-sm" textColor="text-gray-800" />
         <Breadcrumbs px="px-4" className="mt-0" textColor="text-blue-800 dark:text-blue-300"/>
       </div>
-      <div className="dosis text-lg p-4 pt-12 pb-8 text-gray-700 dark:text-blue-100">
+      <div className="dosis text-lg p-4 pt-12 pb-8 text-gray-700 bg-white dark:text-blue-100">
         <h2 className="text-2xl font-bold text-gray-800 dark:text-blue-100">
           Terms & Condition
         </h2>

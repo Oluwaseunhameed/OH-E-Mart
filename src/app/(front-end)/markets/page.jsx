@@ -9,7 +9,7 @@ export default async function page() {
         <Heading title="Markets Page" className="px-4 md:text-sm" textColor="text-gray-800" />
         <Breadcrumbs px="px-4" className="mt-0" textColor="text-blue-800 dark:text-blue-300" />
       </div>
-      <div className="pt-20 dark:bg-custom-gray-800 bg-white">
+      <div className="pt-20 bg-white dark:bg-custom-gray-800 bg-white">
       <MarketSummaryCard numberOfMarkets={30} />
       </div>
     </>

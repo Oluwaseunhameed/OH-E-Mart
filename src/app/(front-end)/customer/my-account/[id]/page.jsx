@@ -14,7 +14,7 @@ export default async function page(context) {
   }
 
   return (
-    <div className="dark:bg-custom-gray-800">
+    <div className="bg-white dark:bg-custom-gray-800">
       {/* Page Header */}
       <div className="dosis flex items-center justify-between py-4 bg-blue-200 dark:bg-blue-900">
         <Heading title="Customer Profile Update" className="px-4 md:text-sm" textColor="text-gray-800" />

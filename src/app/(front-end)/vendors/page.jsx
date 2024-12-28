@@ -31,7 +31,7 @@ export default async function page() {
         <Breadcrumbs px="px-4" className="mt-0" textColor="text-blue-800 dark:text-blue-300" />
       </div>
 
-      <div className="dark:bg-custom-gray-800">
+      <div className="bg-white dark:bg-custom-gray-800">
         <FilteredCard vendors={vendors} itemsPerPage={itemsPerPage} />
       </div>
     </>

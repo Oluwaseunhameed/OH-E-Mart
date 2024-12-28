@@ -82,7 +82,7 @@ export default function Page() {
       </div>
 
       {/* Main Content Section */}
-      <div className="px-4 py-20 grid grid-cols-1 md:grid-cols-3 gap-8 dark:bg-custom-gray-800 dark:border-none">
+      <div className="px-4 py-20 grid grid-cols-1 md:grid-cols-3 gap-8 bg-white dark:bg-custom-gray-800 dark:border-none">
         {/* Cart Items Section */}
         <div className="md:col-span-2">
           <table className="w-full text-left border-collapse dark:border-none">

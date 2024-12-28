@@ -10,7 +10,7 @@ export default function page() {
         <Heading title="Reset Password Page" className="px-4 md:text-sm" textColor="text-gray-800" />
         <Breadcrumbs px="px-4" className="mt-0" textColor="text-blue-800 dark:text-blue-300"/>
       </div>
-      <div className="flex flex-col md:flex-row px-4 py-12 gap-4 dark:bg-custom-gray-800">
+      <div className="flex flex-col md:flex-row px-4 py-12 gap-4 bg-white dark:bg-custom-gray-800">
         {/* <!-- Left Column --> */}
         <div className="hidden md:block w-full p-4" data-aos="flip-up" data-aos-duration="1000">
           <h3 className="text-3xl text-center font-semibold text-gray-800 text-4xl font-bold bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-transparent bg-clip-text">Nice to have you here...</h3>

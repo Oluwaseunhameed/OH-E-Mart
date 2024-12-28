@@ -37,7 +37,7 @@ export default async function Page() {
         <Breadcrumbs px="px-4" className="mt-0" textColor="text-blue-800 dark:text-blue-300" />
       </div>
 
-      <div className="dark:bg-custom-gray-800">
+      <div className="bg-white dark:bg-custom-gray-800">
         {userWishlist?.wishlistItems?.length > 0 ? (
           userWishlist.wishlistItems.map((wishlistItem) => {
             const product = {
