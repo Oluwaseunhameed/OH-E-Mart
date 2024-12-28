@@ -254,30 +254,75 @@ const StepThree = () => (
 const StepFour = ({ data }) => (
   <div className="dark:text-blue-100">
     <h2 className="text-lg font-bold mb-4 dark:text-white">Review Your Order</h2>
-    <p>Fullname: <span className="font-semibold">{data.fullName}</span></p>
-    <p>Email Address: <span className="font-semibold">{data.email}</span></p>
-    <p>Phone number: <span className="font-semibold">{data.phone}</span></p>
-    <p>Country: <span className="font-semibold">{data.country}</span></p>
-    <p>State / Province: <span className="font-semibold">{data.state}</span></p>
-    <p>City: <span className="font-semibold">{data.city}</span></p>
-    {data?.couponData && (
-      <p>
-        Coupon Applied:{" "}
-        <span className="font-semibold">
-          {data.couponData.discountType === "PERCENTAGE"
-            ? `${data.couponData.discountAmount}%`
-            : `${data.couponData.discountAmount}`}
-        </span>
-      </p>
-    )}
-    <p>Sub Total: <span className="font-semibold">{data.subtotal}</span></p>
-    <p>Zip Code / Postal Code: <span className="font-semibold">{data.zipCode}</span></p>
-    <p>Shipping Charges: <span className="font-semibold">{data.shippinFee}</span></p>
-    <p>Delivery Charges: <span className="font-semibold">{data.deliveryCharges}</span></p>
-    <p>Total: <span className="font-semibold">{data.total}</span></p>
-    <p>Payment Method: <span className="font-semibold">{data.paymentMethod}</span></p>
+    <div className="overflow-x-auto">
+      <table className="table-auto w-full text-left border-collapse border border-gray-300 dark:border-gray-700">
+        <thead>
+          <tr className="bg-blue-100 dark:bg-custom-gray-700">
+            <th className="px-4 py-2 border border-gray-300 dark:border-gray-700">Field</th>
+            <th className="px-4 py-2 border border-gray-300 dark:border-gray-700">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">Full Name</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.fullName}</td>
+          </tr>
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">Email Address</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.email}</td>
+          </tr>
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">Phone Number</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.phone}</td>
+          </tr>
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">Country</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.country}</td>
+          </tr>
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">State / Province</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.state}</td>
+          </tr>
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">City</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.city}</td>
+          </tr>
+          {data?.couponData && (
+            <tr>
+              <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">Coupon Applied</td>
+              <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">
+                {data.couponData.discountType === "PERCENTAGE"
+                  ? `${data.couponData.discountAmount}%`
+                  : `${data.couponData.discountAmount}`}
+              </td>
+            </tr>
+          )}
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">Sub Total</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.subtotal}</td>
+          </tr>
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">Zip Code / Postal Code</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.zipCode}</td>
+          </tr>
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">Shipping Charges</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.shippingFee}</td>
+          </tr>
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">Delivery Charges</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.deliveryCharges}</td>
+          </tr>
+          <tr>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">Total</td>
+            <td className="px-4 py-2 border border-gray-300 dark:border-gray-700">{data.total}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 );
+
 
 /* ----------------- InputField Component ----------------- */
 const InputField = ({ 
@@ -316,9 +361,6 @@ const InputField = ({
     </div>
   );
 };
-
-
-
 
 
 /* ----------------- RadioField Component ----------------- */
