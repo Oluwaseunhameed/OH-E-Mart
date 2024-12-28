@@ -4,8 +4,10 @@ import Image from "next/image";
 import RatingStars from "@/components/frontend/RatingStars";
 import { useSession } from "next-auth/react";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 const RateAndReview = ({ closeModal, item }) => { // Accept closeModal as a prop
+  const router = useRouter();
   const [rating, setRating] = useState(0);
   // const [reviewTitle, setReviewTitle] = useState("");
   const [reviewDetail, setReviewDetail] = useState("");
@@ -36,6 +38,7 @@ const RateAndReview = ({ closeModal, item }) => { // Accept closeModal as a prop
       const result = await response.json();
       if (response.ok) {
         toast.success(result.message || "Review Submitted Successfully");
+        router.push(`/customer/orders/${result?.review?.orderId}`)
       } else {
         toast.error(result.error || "Something went wrong");
       }
