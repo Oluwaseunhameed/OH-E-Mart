@@ -6,7 +6,7 @@ import { getServerSession } from "next-auth";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 
-export default function page() {
+export default async function page() {
   const session = await getServerSession(authOptions);
 
   if (!session) {

@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/backoffice/Breadcrumbs"
 import RegisterForm from "@/components/frontend/RegisterForm";
 import Image from "next/image";
 
-export default function page() {
+export default async function page() {
   const session = await getServerSession(authOptions);
   if (!session) {
     redirect("/login")

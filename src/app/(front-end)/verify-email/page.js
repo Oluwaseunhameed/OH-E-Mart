@@ -2,7 +2,13 @@ import Breadcrumbs from "@/components/backoffice/Breadcrumbs";
 import Heading from "@/components/backoffice/Heading";
 import { Info } from "lucide-react";
 
-export default function VerifyEmail() {
+export default async function VerifyEmail() {
+  const session = await getServerSession(authOptions);
+
+  if (!session) {
+    redirect("/login")
+  }
+
   return (
     <div className="dark:bg-custom-gray-800 bg-white">
       <div className="dosis flex items-center justify-between py-4 bg-blue-200 dark:bg-blue-900">
