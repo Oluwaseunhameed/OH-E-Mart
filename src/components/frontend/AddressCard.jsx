@@ -53,25 +53,6 @@ const AddressCard = ({ name, address, phone, isDefault, onSetDefault, onEdit, on
             SET AS DEFAULT
           </button>
         )}
-        <div className="flex items-center space-x-2">
-          {onEdit && (
-            <Link
-              href={`/customer/my-account/${session?.user?.id}`}
-              onClick={onEdit}
-              className="p-2 text-blue-500 hover:bg-blue-100 dark:hover:bg-custom-gray-800 rounded-full"
-            >
-              <FiEdit2 size={16} />
-            </Link>
-          )}
-          {onDelete && (
-            <button
-              onClick={onDelete}
-              className="p-2 text-blue-500 hover:bg-blue-100 dark:hover:bg-custom-gray-800 rounded-full"
-            >
-              <FiTrash2 size={16} />
-            </button>
-          )}
-        </div>
       </div>
     </div>
   );

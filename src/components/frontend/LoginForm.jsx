@@ -68,16 +68,6 @@ export default function LoginForm({ role = "USER" }) {
         error={errors.password}
       />
 
-      {/* Forgot Password Link */}
-      <div className="text-right">
-        <Link
-          href="/forgot-password"
-          className="text-sm text-blue-600 dark:text-blue-300 hover:underline"
-        >
-          Forgot Password?
-        </Link>
-      </div>
-
       {/* Login Button */}
       <button
         type="submit"
@@ -118,14 +108,10 @@ export default function LoginForm({ role = "USER" }) {
       </button>
 
       {/* Register Link */}
-      <p className="text-md text-center dark:text-blue-300 mt-4">
-        Don&apos;t have an account?{" "}
-        <Link
-          href={role === "USER" ? "/register" : "/register-vendor"}
-          className="text-custom-gray-600 dark:text-blue-100 hover:underline font-bold"
-        >
-          {role === "USER" ? "Sign Up" : "Become A Vendor"}
-        </Link>
+      <p className="text-md dark:text-blue-300 mt-4">
+        <p className="font-bold underline">Kindly login with demo details</p>
+        <p><span className="font-semibold">Email: </span>demo@ohemart.com</p>
+        <p><span className="font-semibold">Password: </span>demo</p>
       </p>
     </form>
   );

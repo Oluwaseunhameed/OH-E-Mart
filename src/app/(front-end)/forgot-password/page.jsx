@@ -1,9 +1,17 @@
 import Breadcrumbs from "@/components/backoffice/Breadcrumbs";
 import Heading from "@/components/backoffice/Heading";
 import ForgotPasswordForm from "@/components/frontend/ForgotPasswordForm";
+import { authOptions } from "@/lib/authOptions";
+import { getServerSession } from "next-auth";
 import Image from "next/image";
+import { redirect } from "next/navigation";
 
 export default function page() {
+  const session = await getServerSession(authOptions);
+
+  if (!session) {
+    redirect("/login")
+  }
   return (
     <>
       <div className="dosis flex items-center justify-between py-4 bg-blue-200 dark:bg-blue-900">

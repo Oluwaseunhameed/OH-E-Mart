@@ -4,6 +4,11 @@ import RegisterForm from "@/components/frontend/RegisterForm";
 import Image from "next/image";
 
 export default function page() {
+  const session = await getServerSession(authOptions);
+  if (!session) {
+    redirect("/login")
+  }
+
   return (
     <>
       <div className="dosis flex items-center justify-between py-4 bg-blue-200 dark:bg-blue-900">
