@@ -1,6 +1,6 @@
 
 import { getData } from "@/lib/getData";
-import OrderDetailsClient from "@/components/frontend/OrderDetailsClient"
+import OrderDetailsClient from "@/components/frontend/order/OrderDetailsClient"
 import Breadcrumbs from "@/components/backoffice/Breadcrumbs";
 
 export default async function OrderDetailsPage(context) {

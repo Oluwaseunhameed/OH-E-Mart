@@ -1,5 +1,5 @@
 import Breadcrumbs from "@/components/backoffice/Breadcrumbs";
-import OrderInvoiceClient from "@/components/frontend/OrderInvoiceClient";
+import OrderInvoiceClient from "@/components/frontend/order/OrderInvoiceClient";
 import { getData } from "@/lib/getData";
 
 export default async function OrderInvoicePage(context) {

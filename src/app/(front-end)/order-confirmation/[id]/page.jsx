@@ -1,7 +1,7 @@
 
 import Heading from '@/components/backoffice/Heading';
 import Breadcrumbs from '@/components/backoffice/Breadcrumbs';
-import OrderConfirmationClient from '@/components/frontend/OrderConfirmationClient';
+import OrderConfirmationClient from '@/components/frontend/order/OrderConfirmationClient';
 import { getData } from '@/lib/getData';
 
 export default async function OrderConfirmationPage(context) {
